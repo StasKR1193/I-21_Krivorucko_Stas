@@ -3,68 +3,76 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Портфоліо веброзробника</title>
+    <title>Фотогалерея — CSS Grid</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="page-layout">
+        <header class="header">
+            <h1>Світ навколо нас</h1>
+            <p>Колекція пейзажів та архітектури</p>
+        </header>
 
-    <header class="header">
-        <div class="container">
-            <h1>Олександр Коваленко</h1>
-            <p>Frontend-розробник</p>
-        </div>
-    </header>
+        <nav class="nav">
+            <ul>
+                <li><a href="#all" class="active">Усі фото</a></li>
+                <li><a href="#nature">Природа</a></li>
+                <li><a href="#city">Міста</a></li>
+                <li><a href="#about">Про проєкт</a></li>
+            </ul>
+        </nav>
 
-    <main class="container">
-        <section class="about">
-            <img src="https://placehold.co" alt="Фото розробника" class="avatar">
-            <div class="about-info">
-                <h2>Про мене</h2>
-                <p>Створюю сучасні та адаптивні вебсайти. Маю досвід верстки інтерфейсів різної складності та оптимізації сторінок під мобільні пристрої.</p>
-                
-                <h3>Мої навички:</h3>
-                <ul class="skills">
-                    <li>HTML5</li>
-                    <li>CSS3 (Flexbox, Grid)</li>
-                    <li>JavaScript</li>
-                    <li>Git</li>
-                </ul>
-            </div>
-        </section>
+        <main class="main">
+            <section class="gallery">
+                <figure class="gallery-item span-2-cols">
+                    <img src="https://picsum.photos/id/1018/800/400" alt="Гірський пейзаж">
+                    <figcaption>Гірські вершини</figcaption>
+                </figure>
 
-        <section class="projects">
-            <h2>Виконані проєкти</h2>
-            <div class="projects-grid">
-                <article class="project-card">
-                    <img src="https://placehold.co" alt="Проєкт 1">
-                    <h3>Інтернет-магазин</h3>
-                    <p>Адаптивний каталог товарів із кошиком.</p>
-                    <a href="#" class="btn">Переглянути</a>
-                </article>
+                <figure class="gallery-item">
+                    <img src="https://picsum.photos/id/1015/400/400" alt="Річка в долині">
+                    <figcaption>Річкова долина</figcaption>
+                </figure>
 
-                <article class="project-card">
-                    <img src="https://placehold.co" alt="Проєкт 2">
-                    <h3>Лендінг кав'ярні</h3>
-                    <p>Сайт-візитівка з меню та формою бронювання.</p>
-                    <a href="#" class="btn">Переглянути</a>
-                </article>
+                <figure class="gallery-item span-2-rows">
+                    <img src="https://picsum.photos/id/1016/400/800" alt="Каньйон">
+                    <figcaption>Червоний каньйон</figcaption>
+                </figure>
 
-                <article class="project-card">
-                    <img src="https://placehold.co" alt="Проєкт 3">
-                    <h3>Блог про подорожі</h3>
-                    <p>Багатосторінковий сайт зі статтями та галереєю.</p>
-                    <a href="#" class="btn">Переглянути</a>
-                </article>
+                <figure class="gallery-item">
+                    <img src="https://picsum.photos/id/1019/400/400" alt="Нічне небо">
+                    <figcaption>Узбережжя на заході</figcaption>
 
-                <article class="project-card">
-                    <img src="https://placehold.co" alt="Проєкт 4">
-                    <h3>Додаток погоди</h3>
-                    <p>Вебінтерфейс для перегляду прогнозу погоди.</p>
-                    <a href="#" class="btn">Переглянути</a>
-                </article>
-            </div>
-        </section>
-    </main>
+                <figure class="gallery-item span-2-cols">
+                    <img src="https://picsum.photos/id/1025/800/400" alt="Собака у пледі">
+                    <figcaption>Затишний ранок</figcaption>
+                </figure>
 
+                <figure class="gallery-item">
+                    <img src="https://picsum.photos/id/1036/400/400" alt="Зимові гори">
+                    <figcaption>Зимова казка</figcaption>
+                </figure>
+
+                <figure class="gallery-item">
+                    <img src="https://picsum.photos/id/1039/400/400" alt="Водоспад">
+                    <figcaption>Лісовий водоспад</figcaption>
+                </figure>
+
+                <figure class="gallery-item">
+                    <img src="https://picsum.photos/id/1043/400/400" alt="Озеро та ліс">
+                    <figcaption>Тихе озеро</figcaption>
+                </figure>
+
+                <figure class="gallery-item">
+                    <img src="https://picsum.photos/id/1047/400/400" alt="Вуличка міста">
+                    <figcaption>Старе місто</figcaption>
+                </figure>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Практична робота з CSS Grid. Варіант 2.</p>
+        </footer>
+    </div>
 </body>
 </html>
