@@ -1,97 +1,155 @@
-:root {
-  --color-bg: #eae1e1;
-  --color-surface: #c1b7b7;
-  --color-primary: #080808;
-  --color-text: #0d0101;
-  --color-text-muted: #f7f5f5;
-
-  --space-sm: 12px;
-  --space-md: 16px;
-  --space-lg: 20px;
-
-  --font-sm: 16px;
-  --font-md: 20px;
-  --font-lg: 24px;
-
-  --radius: 10px;
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background-color: var(--color-bg);
-  color: var(--color-text);
-  margin: 0;
-  padding: var(--space-lg);
+    font-family: Arial, sans-serif;
+    background-color: #f8fafc;
+    color: #1e293b;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
 }
 
 .header {
-  background-color: var(--color-surface);
-  padding: var(--space-lg);
-  border-radius: var(--radius);
-  margin-bottom: var(--space-lg);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.header__logo {
-  font-size: var(--font-lg);
-  margin: 0;
-}
-
-.nav {
-  display: flex;
-  gap: var(--space-md);
-}
-
-.nav__link {
-  color: var(--color-primary);
-  text-decoration: none;
-  font-size: var(--font-sm);
-}
-
-.posts {
-  display: flex;
-  gap: var(--space-lg);
-}
-
-.post-card {
-  background-color: var(--color-surface);
-  padding: var(--space-lg);
-  border-radius: var(--radius);
-  flex: 1;
-}
-
-.post-card--featured {
-  border-top: 4px solid var(--color-primary);
-}
-
-.post-card__title {
-  font-size: var(--font-md);
-  margin: 0 0 var(--space-sm);
-}
-
-.post-card__excerpt {
-  font-size: var(--font-sm);
-  color: var(--color-text-muted);
-  margin: 0 0 var(--space-md);
-}
-
-.post-card__link {
-  color: var(--color-primary);
-  text-decoration: none;
-  font-weight: bold;
-  font-size: var(--font-sm);
-}
-
-@media (max-width: 768px) {
-  .header {
-    flex-direction: column;
-    gap: var(--space-sm);
+    background-color: #1e293b;
+    color: #ffffff;
     text-align: center;
-  }
+    padding: 30px 0;
+    margin-bottom: 30px;
+}
 
-  .posts {
+.about {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 40px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.avatar {
+    width: 200px;
+    border-radius: 50%;
+}
+
+.about-info h2 {
+    margin-bottom: 10px;
+    font-size: 26px;
+}
+
+.about-info h3 {
+    margin: 15px 0 10px;
+    font-size: 18px;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+}
+
+.skills li {
+    background-color: #e0f2fe;
+    color: #0369a1;
+    padding: 5px 12px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.projects h2 {
+    margin-bottom: 20px;
+    font-size: 26px;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.project-card {
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    display: flex;
     flex-direction: column;
-  }
+    align-items: flex-start;
+}
+
+.project-card img {
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+
+.project-card h3 {
+    margin-bottom: 8px;
+}
+
+.project-card p {
+    margin-bottom: 15px;
+    color: #475569;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #0284c7;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    margin-top: auto;
+}
+
+@media (max-width: 600px) {
+    .header {
+        padding: 20px 0;
+        margin-bottom: 20px;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .about-info h2, .projects h2 {
+        font-size: 22px;
+    }
+
+    .about {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .skills {
+        justify-content: center;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
 }
