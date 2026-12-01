@@ -1,0 +1,84 @@
+$primary-color: #3498db;
+$secondary-color: #2ecc71;
+$text-color: #333;
+$border-radius: 10px;
+$padding: 20px;
+
+@mixin button-style($bg-color, $radius) {
+    background-color: $bg-color;
+    border: none;
+    border-radius: $radius;
+    color: white;
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: 0.3s;
+
+    &:hover {
+        opacity: 0.8;
+        transform: scale(1.05);
+    }
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.profile {
+    background: white;
+    padding: $padding;
+    border-radius: $border-radius;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    width: 350px;
+    transition: 0.3s;
+
+    &:hover {
+        transform: translateY(-5px);
+    }
+
+    &__photo {
+        width: 150px;
+        border-radius: 50%;
+        margin-bottom: 15px;
+    }
+
+    &__name {
+        color: $text-color;
+        margin-bottom: 10px;
+    }
+
+    &__description {
+        color: #666;
+        margin-bottom: 20px;
+    }
+
+    &__buttons {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+    }
+}
+
+.btn-follow {
+    @include button-style($primary-color, $border-radius);
+}
+
+.btn-message {
+    @include button-style($secondary-color, $border-radius);
+}
+
+@media (max-width: 600px) {
+    .profile {
+        width: 90%;
+    }
+
+    .profile__buttons {
+        flex-direction: column;
+    }
+}
