@@ -1,57 +1,97 @@
+:root {
+  --color-bg: #eae1e1;
+  --color-surface: #c1b7b7;
+  --color-primary: #080808;
+  --color-text: #0d0101;
+  --color-text-muted: #f7f5f5;
+
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 20px;
+
+  --font-sm: 16px;
+  --font-md: 20px;
+  --font-lg: 24px;
+
+  --radius: 10px;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f7f6;
-    margin: 0;
-    padding: 20px;
-    color: #333;
+  font-family: Arial, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  margin: 0;
+  padding: var(--space-lg);
 }
 
-header {
+.header {
+  background-color: var(--color-surface);
+  padding: var(--space-lg);
+  border-radius: var(--radius);
+  margin-bottom: var(--space-lg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header__logo {
+  font-size: var(--font-lg);
+  margin: 0;
+}
+
+.nav {
+  display: flex;
+  gap: var(--space-md);
+}
+
+.nav__link {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-size: var(--font-sm);
+}
+
+.posts {
+  display: flex;
+  gap: var(--space-lg);
+}
+
+.post-card {
+  background-color: var(--color-surface);
+  padding: var(--space-lg);
+  border-radius: var(--radius);
+  flex: 1;
+}
+
+.post-card--featured {
+  border-top: 4px solid var(--color-primary);
+}
+
+.post-card__title {
+  font-size: var(--font-md);
+  margin: 0 0 var(--space-sm);
+}
+
+.post-card__excerpt {
+  font-size: var(--font-sm);
+  color: var(--color-text-muted);
+  margin: 0 0 var(--space-md);
+}
+
+.post-card__link {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: bold;
+  font-size: var(--font-sm);
+}
+
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    gap: var(--space-sm);
     text-align: center;
-    margin-bottom: 30px;
-}
+  }
 
-nav a {
-    text-decoration: none;
-    color: #555;
-    margin: 0 15px;
-    font-weight: bold;
-}
-
-
-h2 {
-    text-align: center;
-    color: #333;
-}
-
-.cards-container {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    flex-wrap: wrap;
-}
-
-.card {
-    background-color: #ffffff;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    padding: 20px;
-    width: 250px;
-}
-
-.card h3 {
-    color: #0277bd;
-    margin-top: 0;
-}
-.price {
-    font-weight: bold;
-    color: #2e7d32;
-}
-
-#special-offer {
-    border-radius: 0px;
-    padding: 20px;
-    max-width: 800px;
-    margin: 40px auto 0 auto;
-    text-align: center;
+  .posts {
+    flex-direction: column;
+  }
 }

@@ -1,51 +1,39 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <meta charset="UTF-8">
-    <title>Подорожуй світом</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Особистий блог</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header class="header">
+    <h1 class="header__logo">Мій Блог</h1>
+    <nav class="nav">
+      <a href="#" class="nav__link">Головна</a>
+      <a href="#" class="nav__link">Статті</a>
+      <a href="#" class="nav__link">Про мене</a>
+    </nav>
+  </header>
 
-    <header>
-        <h1>Подорожуй світом</h1>
-        <nav>
-            <a href="#">Головна</a>
-            <a href="#">Тури</a>
-            <a href="#">Контакти</a>
-        </nav>
-    </header>
+  <main class="posts">
+    <article class="post-card post-card--featured">
+      <h2 class="post-card__title">Основи HTML та CSS</h2>
+      <p class="post-card__excerpt">Короткий огляд базових тегів та правил стилізації вебсторінок.</p>
+      <a href="#" class="post-card__link">Читати далі</a>
+    </article>
 
-    <main>
-        <section>
-            <h2>Популярні напрямки</h2>
-            
-            <div class="cards-container">
-                <div class="card">
-                    <h3>Італія</h3>
-                    <p>Подорож до Рима, Венеції та Флоренції.</p>
-                    <p class="price">Вартість: від 500 €</p>
-                </div>
+    <article class="post-card">
+      <h2 class="post-card__title">Що таке методологія BEM</h2>
+      <p class="post-card__excerpt">Як правильно називати класи для зручної підтримки коду.</p>
+      <a href="#" class="post-card__link">Читати далі</a>
+    </article>
 
-                <div class="card">
-                    <h3>Франція</h3>
-                    <p>Екскурсійна подорож до Парижа.</p>
-                    <p class="price">Вартість: від 450 €</p>
-                </div>
-
-                <div class="card">
-                    <h3>Іспанія</h3>
-                    <p>Відпочинок на узбережжі Середземного моря.</p>
-                    <p class="price">Вартість: від 600 €</p>
-                </div>
-            </div>
-        </section>
-
-        <div id="special-offer">
-            <h3>Спеціальна пропозиція!</h3>
-            <p>Бронюйте тур до кінця тижня та отримуйте знижку 10% на екскурсії!</p>
-        </div>
-    </main>
-
+    <article class="post-card">
+      <h2 class="post-card__title">Адаптивна верстка</h2>
+      <p class="post-card__excerpt">Використання Flexbox, Grid та медіа-запитів для мобільних пристроїв.</p>
+      <a href="#" class="post-card__link">Читати далі</a>
+    </article>
+  </main>
 </body>
 </html>
