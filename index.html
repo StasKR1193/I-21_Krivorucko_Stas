@@ -1,10 +1,457 @@
-<!DOCTYPE html>
-<html lang="uk">
-<head>
-  <meta charset="UTF-8">
-  <title>Практична 1</title>
-  <script src="script.js" defer></script>
-</head>
-<body>
-</body>
-</html>
+{
+  const input = prompt('Введіть ціле число:');
+  if (input === null) {
+    console.log('Введення скасовано');
+  } else if (input.trim() === '') {
+    console.log('Ви нічого не ввели');
+  } else {
+    const num = Number(input);
+    if (!Number.isInteger(num)) {
+      console.log('Потрібно ввести ціле число');
+    } else if (num % 2 === 0) {
+      console.log(Число ${num} парне);
+    } else {
+      console.log(Число ${num} непарне);
+    }
+  }
+}
+
+{
+  const input = prompt('Введіть число:');
+  if (input === null) {
+    console.log('Введення скасовано');
+  } else if (input.trim() === '') {
+    console.log('Ви нічого не ввели');
+  } else {
+    const num = Number(input);
+    if (Number.isNaN(num)) {
+      console.log('Некоректне число');
+    } else if (num > 0) {
+      console.log(Число ${num} додатне);
+    } else if (num < 0) {
+      console.log(Число ${num} від'ємне);
+    } else {
+      console.log('Це нуль');
+    }
+  }
+}
+
+{
+  const input1 = prompt('Введіть перше число:');
+  const input2 = prompt('Введіть друге число:');
+  if (input1 === null || input2 === null) {
+    console.log('Введення скасовано');
+  } else if (input1.trim() === '' || input2.trim() === '') {
+    console.log('Ви нічого не ввели');
+  } else {
+    const a = Number(input1);
+    const b = Number(input2);
+    if (Number.isNaN(a) || Number.isNaN(b)) {
+      console.log('Некоректне число');
+    } else if (a > b) {
+      console.log(Більше число: ${a});
+    } else if (b > a) {
+      console.log(Більше число: ${b});
+    } else {
+      console.log('Числа рівні');
+    }
+  }
+}
+
+{
+  const input = prompt('Введіть оцінку (1-12):');
+  if (input === null) {
+    console.log('Введення скасовано');
+  } else if (input.trim() === '') {
+    console.log('Ви нічого не ввели');
+  } else {
+    const grade = Number(input);
+    if (!Number.isInteger(grade)  grade < 1  grade > 12) {
+      console.log('Оцінка має бути цілим числом від 1 до 12');
+    } else if (grade <= 3) {
+      console.log('Початковий рівень');
+    } else if (grade <= 6) {
+      console.log('Середній рівень');
+    } else if (grade <= 9) {
+      console.log('Достатній рівень');
+    } else {
+      console.log('Високий рівень');
+    }
+  }
+}
+
+{
+  const input = prompt('Введіть номер місяця (1-12):');
+  if (input === null) {
+    console.log('Введення скасовано');
+  } else if (input.trim() === '') {
+    console.log('Ви нічого не ввели');
+  } else {
+    const month = Number(input);
+    if (!Number.isInteger(month)  month < 1  month > 12) {
+      console.log('Такого місяця немає');
+    } else if (month === 12  month === 1  month === 2) {
+      console.log('Зима');
+    } else if (month >= 3 && month <= 5) {
+      console.log('Весна');
+    } else if (month >= 6 && month <= 8) {
+      console.log('Літо');
+    } else {
+      console.log('Осінь');
+    }
+  }
+}
+
+{
+  const input = prompt('Введіть температуру повітря (°C):');
+  if (input === null) {
+    console.log('Введення скасовано');
+  } else if (input.trim() === '') {
+    console.log('Ви нічого не ввели');
+  } else {
+    const t = Number(input);
+    if (Number.isNaN(t)) {
+      console.log('Некоректне число');
+    } else if (t < -10) {
+      console.log('Дуже холодно, краще залишитися вдома');
+    } else if (t <= 0) {
+      console.log('Зимова куртка, шапка й рукавиці');
+    } else if (t <= 10) {
+      console.log('Демісезонна куртка');
+    } else if (t <= 20) {
+      console.log('Светр або вітровка');
+    } else {
+      console.log('Футболка');
+    }
+  }
+}
+
+{
+  const input = prompt('Введіть рік:');
+  if (input === null) {
+    console.log('Введення скасовано');
+  } else if (input.trim() === '') {
+    console.log('Ви нічого не ввели');
+  } else {
+    const year = Number(input);
+    if (!Number.isInteger(year) || year <= 0) {
+      console.log('Некоректний рік');
+    } else {
+      const isLeap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+      if (isLeap) {
+        console.log(${year} — високосний рік);
+      } else {
+        console.log(${year} — звичайний рік);
+      }
+    }
+  }
+}
+{
+  const ageInput = prompt('Введіть вік:');
+  if (ageInput === null) {
+    console.log('Введення скасовано');
+  } else if (ageInput.trim() === '') {
+    console.log('Ви нічого не ввели');
+  } else {
+    const age = Number(ageInput);
+    if (Number.isNaN(age) || age < 0) {
+      console.log('Некоректний вік');
+    } else {
+      const isWeekend = confirm('Сьогодні вихідний?');
+      const isStudent = confirm('Ви студент?');
+      const basePrice = isWeekend ? 200 : 150;
+      let price = basePrice;
+
+      if (age < 6) {
+        price = 0;
+      } else if ((age >= 6 && age <= 17) || age >= 60) {
+        price = basePrice * 0.7;
+      } else if (isStudent) {
+        price = basePrice * 0.8;
+      }
+
+      console.log(Ціна квитка: ${price} грн);
+    }
+  }
+}
+
+{
+  const VALID_LOGIN = 'student';
+  const VALID_PASS = 'js2026';
+
+  const loginInput = prompt('Введіть логін:');
+  if (loginInput === null) {
+    console.log('Вхід скасовано');
+  } else if (loginInput.trim() === '') {
+    console.log('Логін не може бути порожнім');
+  } else if (loginInput.trim().toLowerCase() !== VALID_LOGIN) {
+    console.log('Користувача не знайдено');
+  } else {
+    const passInput = prompt('Введіть пароль:');
+    if (passInput === null) {
+      console.log('Вхід скасовано');
+    } else if (passInput === VALID_PASS) {
+      console.log(Вітаємо, ${VALID_LOGIN}!);
+    } else {
+      console.log('Неправильний пароль');
+    }
+  }
+}
+
+{
+  const inA = prompt('Сторона a:');
+  const inB = prompt('Сторона b:');
+  const inC = prompt('Сторона c:');
+  if (inA === null  inB === null  inC === null) {
+    console.log('Введення скасовано');
+  } else if (inA.trim() === ''  inB.trim() === ''  inC.trim() === '') {
+    console.log('Ви нічого не ввели');
+  } else {
+    const a = Number(inA);
+    const b = Number(inB);
+    const c = Number(inC);
+
+    if (Number.isNaN(a)  Number.isNaN(b)  Number.isNaN(c)  a <= 0  b <= 0 || c <= 0) {
+      console.log('Сторони мають бути додатними числами');
+    } else if (a + b <= c  a + c <= b  b + c <= a) {
+      console.log('Трикутник з такими сторонами не існує');
+    } else {
+      let result = '';
+      if (a === b && b === c) {
+        result = 'Рівносторонній трикутник';
+      } else if (a === b  b === c  a === c) {
+        result = 'Рівнобедрений трикутник';
+      } else {
+        result = 'Різносторонній трикутник';
+      }
+
+      const isRight =
+        a * a + b * b === c * c ||
+        a * a + c * c === b * b ||
+        b * b + c * c === a * a;
+
+      if (isRight) {
+        result += ', прямокутний';
+      }
+      console.log(result);
+    }
+  }
+}
+
+{
+  const countInput = prompt('Введіть кількість товарів:');
+  const sumInput = prompt('Введіть суму замовлення:');
+  if (countInput === null || sumInput === null) {
+    console.log('Введення скасовано');
+  } else if (countInput.trim() === '' || sumInput.trim() === '') {
+    console.log('Ви нічого не ввели');
+  } else {
+    const n = Number(countInput);
+    const sum = Number(sumInput);
+    if (!Number.isInteger(n)  n < 0  Number.isNaN(sum) || sum < 0) {
+      console.log('Некоректні дані');
+    } else {
+      const lastDigit = n % 10;
+      const lastTwoDigits = n % 100;
+      let word = 'товарів';
+
+      if (lastDigit === 1 && lastTwoDigits !== 11) {
+        word = 'товар';
+      } else if (lastDigit >= 2 && lastDigit <= 4 && (lastTwoDigits < 12 || lastTwoDigits > 14)) {
+        word = 'товари';
+      }
+
+      console.log(У кошику ${n} ${word}. Доставка: ${sum >= 1000 ? 'безкоштовна' : '80 грн'});
+    }
+  }
+}
+
+{
+  const age = 75;
+  if (age >= 18 && age <= 60) {
+    console.log('Робочий вік');
+  }
+
+  let role = 'user';
+  if (role === 'admin') {
+    console.log('Панель адміністратора');
+  }
+
+  const count = 0;
+  if (count >= 0) {
+    console.log(На складі: ${count});
+  } else {
+    console.log('Кількість не вказано');
+  }
+
+  const isAdmin = false;
+  if (isAdmin) {
+    console.log('Доступ дозволено');
+    console.log('Усі записи видалено');
+  }
+  const score = 95;
+  if (score >= 90) {
+    console.log('Відмінно');
+  } else if (score >= 75) {
+    console.log('Добре');
+  } else if (score >= 60) {
+    console.log('Задовільно');
+  }
+
+  const answer = Number(prompt('Скільки буде 2 + 3?'));
+  if (answer === 5) {
+    console.log('Правильно!');
+  }
+}
+
+{
+  const age = 16;
+  const hasTicket = true;
+  console.log(!(age >= 18 && hasTicket), age < 18 || !hasTicket);
+
+  const isWeekend = false;
+  const isHoliday = false;
+  console.log(!(isWeekend || isHoliday), !isWeekend && !isHoliday);
+
+  const x = 12;
+  console.log(!(x > 0 && x < 10), x <= 0 || x >= 10);
+
+  const user = { age: 20, balance: 500, isBlocked: false };
+  const price = 300;
+  const isAdult = user.age >= 18;
+  const canAfford = user.balance >= price;
+  const isActive = !user.isBlocked;
+
+  if (isAdult && canAfford && isActive) {
+    console.log('Можна купити');
+  }
+}
+
+{
+  const weightInput = prompt('Введіть вагу (кг):');
+  const heightInput = prompt('Введіть зріст (см):');
+  if (weightInput === null || heightInput === null) {
+    console.log('Введення скасовано');
+  } else if (weightInput.trim() === '' || heightInput.trim() === '') {
+    console.log('Ви нічого не ввели');
+  } else {
+    const weight = Number(weightInput);
+    const height = Number(heightInput);
+    if (Number.isNaN(weight)  weight < 20  weight > 300) {
+      console.log('Вага має бути від 20 до 300 кг');
+    } else if (Number.isNaN(height)  height < 50  height > 250) {
+      console.log('Зріст має бути від 50 до 250 см');
+    } else {
+      const heightM = height / 100;
+      const bmi = Number((weight / (heightM * heightM)).toFixed(1));
+      let category = '';
+      if (bmi < 18.5) {
+        category = 'недостатня вага';
+      } else if (bmi < 25) {
+        category = 'норма';
+      } else if (bmi < 30) {
+        category = 'надлишкова вага';
+      } else {
+        category = 'ожиріння';
+      }
+      console.log(ІМТ ${bmi} — ${category});
+    }
+  }
+}
+
+{
+  const xInput = prompt('Введіть x:');
+  const yInput = prompt('Введіть y:');
+  if (xInput === null || yInput === null) {
+    console.log('Введення скасовано');
+  } else if (xInput.trim() === '' || yInput.trim() === '') {
+    console.log('Ви нічого не ввели');
+  } else {
+    const x = Number(xInput);
+    const y = Number(yInput);
+    if (Number.isNaN(x) || Number.isNaN(y)) {
+      console.log('Некоректні координати');
+    } else if (x === 0 && y === 0) {
+      console.log('Початок координат');
+    } else if (x === 0) {
+      console.log('Точка лежить на осі Y');
+    } else if (y === 0) {
+      console.log('Точка лежить на осі X');
+    } else if (x > 0 && y > 0) {
+      console.log('I чверть');
+    } else if (x < 0 && y > 0) {
+      console.log('II чверть');
+    } else if (x < 0 && y < 0) {
+      console.log('III чверть');
+    } else {
+      console.log('IV чверть');
+    }
+  }
+}
+
+{
+  const weightIn = prompt('Вага посилки (0-30 кг):');
+  const zoneIn = prompt('Зона доставки (1 — місто, 2 — область, 3 — Україна):');
+  const sumIn = prompt('Сума замовлення:');
+
+  if (weightIn === null  zoneIn === null  sumIn === null) {
+    console.log('Введення скасовано');
+  } else if (weightIn.trim() === ''  zoneIn.trim() === ''  sumIn.trim() === '') {
+    console.log('Ви нічого не ввели');
+  } else {
+    const weight = Number(weightIn);
+    const zone = Number(zoneIn);
+    const sum = Number(sumIn);
+
+    if (Number.isNaN(weight)  weight <= 0  weight > 30) {
+      console.log('Вага має бути від 0 до 30 кг');
+    } else if (zone !== 1 && zone !== 2 && zone !== 3) {
+      console.log('Некоректна зона доставки');
+    } else if (Number.isNaN(sum) || sum < 0) {
+      console.log('Некоректна сума замовлення');
+    } else {
+      const isUrgent = confirm('Термінова доставка?');
+      let cost = zone === 1 ? 60 : zone === 2 ? 90 : 120;
+
+      if (weight > 2) {
+        cost += Math.ceil(weight - 2) * 10;
+      }
+
+      if (isUrgent) {
+        cost *= 1.5;
+      } else if (sum >= 2000) {
+        cost = 0;
+      }
+
+      console.log(Вартість доставки: ${cost} грн);
+    }
+  }
+}
+{
+  const userIn = prompt('Введіть: камінь, ножиці або папір');
+  if (userIn === null) {
+    console.log('Гру скасовано');
+  } else {
+    const user = userIn.trim().toLowerCase();
+    if (user !== 'камінь' && user !== 'ножиці' && user !== 'папір') {
+      console.log('Некоректний вибір');
+    } else {
+      const random = Math.floor(Math.random() * 3);
+      const computer = random === 0 ? 'камінь' : random === 1 ? 'ножиці' : 'папір';
+
+      console.log(Ви: ${user}, Комп'ютер: ${computer});
+
+      if (user === computer) {
+        console.log('Нічия');
+      } else if (
+        (user === 'камінь' && computer === 'ножиці') ||
+        (user === 'ножиці' && computer === 'папір') ||
+        (user === 'папір' && computer === 'камінь')
+      ) {
+        console.log('Ви перемогли');
+      } else {
+        console.log("Переміг комп'ютер");
+      }
+    }
+  }
+}
